@@ -1,6 +1,7 @@
 import Image from "next/image";
 import LinkButton from "./LinkButton"
 import type { cardType } from "../contents/Products";
+import { withBasePath } from "../lib/withBasePath";
 
 export default function Card(props: cardType) {
   return (
@@ -13,7 +14,7 @@ export default function Card(props: cardType) {
         <div className="flex p-[10px]! gap-[5%] justify-center">
           {
             props.srcs.map((src, i) => (
-              <Image key={i} className="flex w-[35vw] h-auto justify-center" src={src} width={1000} height={1000} alt={`${props.title}の参考画像${i+1}`} />
+              <Image key={i} className="flex w-[35vw] h-auto justify-center" src={withBasePath(src)}  width={1000} height={1000} alt={`${props.title}の参考画像${i+1}`} />
             ))
           }
         </div>

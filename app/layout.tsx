@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
+import { withBasePath } from "./lib/withBasePath";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,10 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <div className="flex gap-[10px] items-center">
             <a href="https://www.instagram.com/yusuke5875/" target="_blank" className="">
-              <Image className="flex justify-center" src="/images/instagram.jpeg" width={50} height={50} alt="インスタグラムのロゴ" />
+              <Image className="flex justify-center" src={withBasePath("/images/instagram.jpeg")} width={50} height={50} alt="インスタグラムのロゴ" />
             </a>
             <a href="https://github.com/sk4tmra" target="_blank" className="">
-              <Image className="flex h-[100%] aspect-square justify-center" src="/images/github.jpg" width={50} height={50} alt="githubのロゴ" />
+              <Image className="flex h-[100%] aspect-square justify-center" src={withBasePath("/images/github.jpg")} width={50} height={50} alt="githubのロゴ" />
             </a>
           </div>
         </footer>
